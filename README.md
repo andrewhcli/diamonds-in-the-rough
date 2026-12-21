@@ -1,38 +1,43 @@
-# DSC198-PASS-Basketball-TalentID-Project
-DSC198 Performance Analysis and Sports Science Basketball Talent Id and recruiting project
+# Finding undervalued recruits for UC San Diego basketball
 
-# DSC198 PASS Basketball Project:
+UC San Diego was the newest Division I program in the Big West, so it couldn't win recruiting battles on name or brand. The coaches asked a student team a practical question. Which stats separate the players who succeed in this conference? With that answer, the staff could find developmental players that bigger programs pass over, and spend scholarships where they'll pay off.
 
-**Advancing High School Player Evaluation With Data**
+This repo is the first phase of that work, done in spring 2021 for DSC 198 (Performance Analysis and Sports Science) at UC San Diego. It studies UCSD's own players and the top Big West teams to learn what playing time and winning depend on. Linking high school stats to college success was the next phase.
 
-## Project Members
+This is a fork of [uc-san-diego-athletics/DSC198-PASS-Basketball-TalentID-Project](https://github.com/uc-san-diego-athletics/DSC198-PASS-Basketball-TalentID-Project).
 
--   Student: Andrew Li ([ahli\@ucsd.edu](mailto:ahli@ucsd.edu){.email})
--   Student: Jeffrey Lau ([j8lau\@ucsd.edu](mailto:j8lau@ucsd.edu){.email})
--   Student: Pravar Bhandari ([psbhanda\@ucsd.edu](mailto:psbhanda@ucsd.edu){.email})
--   Student: Ted Feng ([zef007\@ucsd.edu](mailto:zef007@ucsd.edu){.email})
--   Domain Expert: Clint Allard ([callard\@ucsd.edu](mailto:callard@ucsd.edu){.email})
+## What we found
 
-## Project Description:
+- **Scoring volume explains most of the difference between UCSD players.** In a principal component analysis of season totals, the first component holds 61% of the variance. Points, field goals and free throws weigh most on it.
+- **A player's three-point percentage doesn't track team winning.** Across UCSD player seasons, the correlation between 3P% and the team's overall win percentage is about 0 (r = -0.004).
+- **Many box score stats measure the same thing.** A variance inflation check on the advanced stats showed heavy overlap between TS%, eFG% and PER. We dropped the redundant columns before modeling playing time.
 
-Are there diamonds in the rough?  
+These are early, exploratory results from small samples: 14 to 67 player seasons, depending on the notebook.
 
-The UC Sand Diego basketball coaches have been trying to figure out how to get an advantage in recruiting. They know that being the newest D1 institution leaves them with a large disadvantage when it comes to notoriety and brand appeal. Like all college sports, talent wins. They talked as a group and figured their best chance for success is to find the best developmental players, knowing that the more established teams will overlook them or not want to take the time to develop them. But how do we know which players will project a higher probability of success greater than the most recent scouting rankings? They want you to investigate what correlations exist between high school stats and success in our conference. They also want to know how they can give value to these players to best understand how to allocate their scholarships. Is that player worth more than another because of a recruiting service ranking, or might another player of a lower rank have more value to us in the long run?
+## Notebooks
 
-## References:
+| Notebook | What it does |
+| --- | --- |
+| `rosterEDA.ipynb` | Cleans UCSD per-game and advanced stats, checks for overlapping stats, and regresses minutes played on each stat. |
+| `Team_Success.ipynb` | Regresses team win percentage on player stats and runs PCA on team stat lines. |
+| `Principal Component Analysis.ipynb` | Runs PCA on UCSD players' per-36-minute and season-total stats, grouped by minutes played. |
+| `Top5Viz.ipynb` | Compares UCSD with the top five Big West teams, and with its own opponents, stat by stat. |
 
--   Statistics from Max Preps
--   University websites for current college players
--   Synergy Statistics for advanced metrics
--   HoopsIQ for advanced metrics
+## Data
 
-## Key Learning Objectives
+`data/` holds UCSD per-game and advanced stats from Sports Reference, and season-by-season player stats with the team's conference and overall win percentages.
 
-1.  Analyze current conference team’s rosters for normative data regarding anthropometrics, recruiting regions, playing time through college career, successful recruits, etc   
-2.  Identify current recruiting practices of coaches and nuance of recruiting process.
-3.  Assess high school statistics of current Big West players for correlation to success in college.
+Two notebooks read files that were never committed. `Principal Component Analysis.ipynb` reads `UCSD_Basketball_Stats.csv`, and `Top5Viz.ipynb` reads `top5bigwest.csv`. Their saved outputs still show the results, but they won't rerun without those files.
 
-## Secondary Objectives
+The project plan also named MaxPreps for high school stats, and Synergy and HoopsIQ for advanced metrics, for the next phase.
 
-1. Identify KPIs for recruiting efficiency.
-2. Create strength of opponent model to make high school stats relative to competition level.
+## Run it
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn statsmodels patsy scipy jupyter
+jupyter notebook
+```
+
+## Team
+
+Andrew Li, Jeffrey Lau, Pravar Bhandari and Ted Feng, with Clint Allard of UC San Diego Athletics as the domain expert.
